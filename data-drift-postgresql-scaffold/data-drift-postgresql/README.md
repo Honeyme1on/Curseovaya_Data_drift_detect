@@ -95,15 +95,15 @@ data-drift-postgresql/
 ├── README.md
 ├── .gitignore
 ├── sql/
-│   ├── 01_profiling.sql
-│   ├── 02_statistics.sql
-│   ├── 03_categorical_psi.sql
-│   ├── 06_metrics.sql
-│   └── 07_detect.sql
+│   ├── profiling.sql
+│   ├── statistics.sql
+│   ├── categorical_psi.sql
+│   ├── metrics.sql
+│   └── detect.sql
 ├── experiments/
-│   ├── 08_experiments.sql
-│   ├── 09_aa_repeat.sql
-│   └── 10_timing.sql
+│   ├── experiments.sql
+│   ├── aa_repeat.sql
+│   └── timing.sql
 ├── dataset/
 │   └── README.md
 └── results/
@@ -125,8 +125,6 @@ data-drift-postgresql/
 | `08_experiments.sql` | Контрольный A/A и сценарии E1–E6 |
 | `09_aa_repeat.sql` | 40 повторных случайных A/A-разделений |
 | `10_timing.sql` | Подготовка копий данных ×5 и ×10 и запросы для замера времени |
-
-`01_profiling.sql`, `02_statistics.sql` и `03_categorical_psi.sql` — функции, разработанные на ранних этапах проекта. Их определения нужно поместить в соответствующие файлы до публикации. Не оставляйте в репозитории только последние пять скриптов: `07_detect.sql` зависит от `detect_column_types()` и `categorical_psi()`.
 
 ## Требования
 
@@ -153,9 +151,9 @@ data-drift-postgresql/
 
 Выполняйте SQL-файлы в следующем порядке:
 
-1. `sql/01_profiling.sql` — схема `drift`, профилирование и определение типов.
-2. `sql/02_statistics.sql` — статистики числовых и категориальных признаков.
-3. `sql/03_categorical_psi.sql` — PSI для категориальных признаков.
+1. `sql/profiling.sql` — схема `drift`, профилирование и определение типов.
+2. `sql/statistics.sql` — статистики числовых и категориальных признаков.
+3. `sql/categorical_psi.sql` — PSI для категориальных признаков.
 4. Импортируйте `adult.data` в таблицу `drift.adult_raw` с 15 текстовыми столбцами. Параметры импорта: Format `csv`, Header `No`, Delimiter `,`, Quote `"`, Encoding `UTF8`. В исходном файле могут встречаться пробелы перед значениями и символ `?` для пропусков.
 5. Убедитесь, что таблица содержит 32 561 строку:
 
@@ -163,11 +161,11 @@ data-drift-postgresql/
    SELECT COUNT(*) FROM drift.adult_raw;
    ```
 
-6. `sql/06_metrics.sql` — дополнительные статистические метрики и числовой PSI по квантильным интервалам.
-7. `sql/07_detect.sql` — таблицы отчётов, главная функция и представление.
-8. `experiments/08_experiments.sql` — создание экспериментальных выборок и запуск E0–E6.
-9. При необходимости `experiments/09_aa_repeat.sql` — 40 повторных A/A-проверок.
-10. При необходимости `experiments/10_timing.sql` — исследование времени выполнения.
+6. `sql/metrics.sql` — дополнительные статистические метрики и числовой PSI по квантильным интервалам.
+7. `sql/detect.sql` — таблицы отчётов, главная функция и представление.
+8. `experiments/experiments.sql` — создание экспериментальных выборок и запуск E0–E6.
+9. При необходимости `experiments/aa_repeat.sql` — 40 повторных A/A-проверок.
+10. При необходимости `experiments/timing.sql` — исследование времени выполнения.
 
 В pgAdmin откройте SQL-файл в Query Tool и выполняйте его целиком клавишей F5, если комментарии к конкретному скрипту не указывают иной порядок.
 
